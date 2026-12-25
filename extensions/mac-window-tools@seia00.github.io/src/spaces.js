@@ -11,6 +11,9 @@
 //   send a window to the wrong place.
 // - A space made here is removed once its window leaves it, even with fixed
 //   (non-dynamic) workspaces.
+// - What was made is remembered across screen lock (which disables and enables
+//   extensions), and resizes that nobody asked for (screen waking, monitors
+//   coming back) are ignored.
 
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
@@ -18,6 +21,11 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const MAX_WAIT_MS = 250; // fallback if an app never reports its new size
 const REMOVE_DELAY_MS = 500; // let the slide back finish first
+const QUIET_MS = 5000;       // after unlock or a monitor change
+
+// Module level on purpose: these must outlive disable(), which runs on lock.
+const HOME = new Map();   // MetaWindow -> MetaWorkspace it came from
+const MADE = new Set();   // desktops created here
 
 export default class SpacesExtension {
     constructor(ext) {
@@ -25,7 +33,10 @@ export default class SpacesExtension {
     }
 
     enable() {
-        this._home = new Map();     // MetaWindow -> MetaWorkspace it came from
+        this._home = HOME;
+        this._quietUntil = 0;
+        this._beQuiet();
+        Main.layoutManager.connectObject('monitors-changed', () => this._beQuiet(), this);
         this._pending = new Map();  // actor -> {target, timeoutId}
         this._removals = new Set(); // timeout ids
         global.window_manager.connectObject(
@@ -34,17 +45,49 @@ export default class SpacesExtension {
             'map', (_wm, actor) => this._onMap(actor),
             'destroy', (_wm, actor) => this._onDestroy(actor),
             this);
+        this._sweep(); // windows may have closed while we were off
     }
 
     disable() {
         global.window_manager.disconnectObject(this);
+        Main.layoutManager.disconnectObject(this);
         for (const actor of [...(this._pending?.keys() ?? [])])
             this._finishMove(actor);
         for (const id of this._removals)
             GLib.Source.remove(id);
         this._removals = null;
         this._pending = null;
-        this._home = null;
+        this._home = null; // HOME itself is kept
+    }
+
+    _beQuiet() {
+        this._quietUntil = GLib.get_monotonic_time() + QUIET_MS * 1000;
+    }
+
+    _isQuiet() {
+        return GLib.get_monotonic_time() < this._quietUntil;
+    }
+
+    // forget closed windows and remove desktops made here that are now empty
+    _sweep() {
+        const open = new Set(global.get_window_actors().map(a => a.meta_window));
+        for (const win of HOME.keys()) {
+            if (!open.has(win))
+                HOME.delete(win);
+        }
+        for (const space of MADE) {
+            if (!this._alive(space)) {
+                MADE.delete(space);
+                continue;
+            }
+            if (space.list_windows().some(w => !w.is_on_all_workspaces()))
+                continue;
+            if (space.active && space.index() > 0) { // step off it first
+                global.workspace_manager.get_workspace_by_index(space.index() - 1)
+                    .activate(global.get_current_time());
+            }
+            this._removeLater(space);
+        }
     }
 
     _eligible(win) {
@@ -77,7 +120,7 @@ export default class SpacesExtension {
 
     _onMap(actor) {
         const win = actor.meta_window;
-        if (!this._eligible(win) || !this._isBig(win))
+        if (this._isQuiet() || !this._eligible(win) || !this._isBig(win))
             return;
         const target = this._ownSpaceFor(win);
         if (target)
@@ -86,7 +129,8 @@ export default class SpacesExtension {
 
     _onSizeChange(actor, change) {
         const win = actor.meta_window;
-        if (!this._eligible(win))
+        // only the window in use: a resize of any other is not the user's doing
+        if (this._isQuiet() || !this._eligible(win) || global.display.focus_window !== win)
             return;
         let target = null;
         if (change === Meta.SizeChange.FULLSCREEN || change === Meta.SizeChange.MAXIMIZE)
@@ -124,6 +168,7 @@ export default class SpacesExtension {
         const space = mgr.append_new_workspace(false, global.get_current_time());
         mgr.reorder_workspace(space, ws.index() + 1);
         this._home.set(win, ws);
+        MADE.add(space);
         return space;
     }
 
