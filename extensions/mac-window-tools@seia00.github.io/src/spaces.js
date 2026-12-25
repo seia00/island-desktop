@@ -17,7 +17,11 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const MAX_WAIT_MS = 250; // fallback if an app never reports its new size
 
-export default class SpacesExtension extends Extension {
+export default class SpacesExtension {
+    constructor(ext) {
+        this._ext = ext;
+    }
+
     enable() {
         this._home = new Map();     // MetaWindow -> MetaWorkspace it came from
         this._pending = new Map();  // actor -> {target, timeoutId}

@@ -1,10 +1,10 @@
 {
-  "uuid": "island@seia.local",
-  "name": "Island Notch",
-  "description": "One centered black notch in the top bar: time, cover art, visualizer and a running-agents dot when collapsed. Hover to open a hub with tabs: Now Playing (music and video, seek), System (live CPU/GPU graphs, temperatures, memory, disk, network), Sound (output/input volume and devices) and Agents (running sessions, recent sessions, estimated AI spend).",
+  "uuid": "island@seia00.github.io",
+  "name": "Island",
+  "description": "A centered notch in the top bar with music controls, system stats, sound settings and agent status.",
   "shell-version": [
-    "50",
-    "51"
+    "50"
   ],
-  "version": 2
+  "url": "https://github.com/seia00/island-desktop",
+  "version": 1
 }

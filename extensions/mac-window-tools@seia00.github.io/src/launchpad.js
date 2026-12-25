@@ -2,7 +2,7 @@
 import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
-import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as IconGrid from 'resource:///org/gnome/shell/ui/iconGrid.js';
 import * as AppDisplay from 'resource:///org/gnome/shell/ui/appDisplay.js';
@@ -19,7 +19,11 @@ function widen(item, on) {
 const Layout = OverviewControls.ControlsManagerLayout ??
     Main.overview._overview._controls.layout_manager.constructor;
 
-export default class LaunchpadExtension extends Extension {
+export default class LaunchpadExtension {
+    constructor(ext) {
+        this._ext = ext;
+    }
+
     enable() {
         this._inj = new InjectionManager();
         const controls = Main.overview._overview._controls;

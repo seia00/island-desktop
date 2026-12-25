@@ -1,0 +1,9 @@
+{
+  "uuid": "mac-window-tools@seia00.github.io",
+  "name": "Mac Window Tools",
+  "description": "Five macOS-style window tools: layout menu, fullscreen spaces, window reordering in the overview, a Launchpad-style app grid and a screenshot preview.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.mac-window-tools",
+  "url": "https://github.com/seia00/island-desktop",
+  "version": 1
+}

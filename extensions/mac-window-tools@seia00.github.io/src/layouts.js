@@ -836,9 +836,13 @@ class LayoutMenu {
     }
 }
 
-export default class LayoutsExtension extends Extension {
+export default class LayoutsExtension {
+    constructor(ext) {
+        this._ext = ext;
+    }
+
     enable() {
-        this._settings = this.getSettings();
+        this._settings = this._ext.getSettings();
         this._saved = new WeakMap();
         this._menu = null;
         this._hoverWin = null;

@@ -6,7 +6,7 @@
 // are on screen (rows by height, then left to right). Once a workspace
 // has a custom order, we fill its rows in that order instead.
 import Clutter from 'gi://Clutter';
-import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Workspace from 'resource:///org/gnome/shell/ui/workspace.js';
@@ -57,7 +57,11 @@ function orderedComputeLayout(strategy, windows, numRows) {
     };
 }
 
-export default class ReorderWindowsExtension extends Extension {
+export default class ReorderWindowsExtension {
+    constructor(ext) {
+        this._ext = ext;
+    }
+
     enable() {
         this._inj = new InjectionManager();
         this._ranks = new Map();      // Meta.Window -> position on its workspace

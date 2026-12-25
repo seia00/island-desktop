@@ -1,7 +1,0 @@
-{
-  "uuid": "layouts@seia.local",
-  "name": "Window Layouts",
-  "description": "macOS-style layout menu: hover the green title-bar button (or press Ctrl+Super+L) to tile the window into halves, quarters, thirds, fill, center, side by side, a grid, or full screen.",
-  "shell-version": ["50", "51"],
-  "settings-schema": "org.gnome.shell.extensions.layouts"
-}

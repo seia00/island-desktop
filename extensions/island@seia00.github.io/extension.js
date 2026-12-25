@@ -17,6 +17,7 @@ import Gio from 'gi://Gio';
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import GnomeDesktop from 'gi://GnomeDesktop';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {adjustAnimationTime} from 'resource:///org/gnome/shell/misc/animationUtils.js';
 import {easeOutBack, easeOutCubic, smooth, label, setText, rgba, Pulse} from './util.js';
@@ -41,7 +42,14 @@ const SCROLL_COOLDOWN_MS = 220;
 const VIZ_BARS = 4;
 const VIZ_HEIGHT = 14;
 const VIZ_FPS = 15;
-const TAB_NAMES = ['Now Playing', 'System', 'Sound', 'Agents'];
+const TAB_NAMES = ['Now Playing', 'System', 'Sound'];
+
+function hasAgentData() {
+    const claudeProjects = GLib.build_filenamev([GLib.get_home_dir(), '.claude', 'projects']);
+    const qwenStatus = GLib.build_filenamev([GLib.get_user_cache_dir(), 'qwen-worker', 'status.json']);
+    return GLib.file_test(claudeProjects, GLib.FileTest.EXISTS) ||
+        GLib.file_test(qwenStatus, GLib.FileTest.EXISTS);
+}
 
 // Builds its tab on first use (or when warm() is called), so login only pays
 // for the pill. Forwards the tab interface to the real tab once it exists.
@@ -115,13 +123,7 @@ class BrokenTab {
     }
 }
 
-// Loaded by extension.js from a fresh copy on every enable (see there).
-export class Island {
-    // ext: the Extension object (for its folder: agents.py lives there)
-    constructor(ext) {
-        this.path = ext.path;
-    }
-
+export default class IslandExtension extends Extension {
     enable() {
         // if setting up fails halfway, undo what was done so the stock clock comes back
         try {
@@ -145,6 +147,7 @@ export class Island {
         this._cw = 0;
         this._cur = 0;
         this._agentCount = 0;
+        this._agentsAvailable = hasAgentData();
 
         // Hide the stock clock but keep its button (invisible, under the notch)
         // so the calendar menu still opens centered below the top bar.
@@ -174,8 +177,12 @@ export class Island {
             this._media ?? new BrokenTab('Playing', 'audio-x-generic-symbolic', 'Media failed to start'),
             lazy(SystemTab, 'System', 'utilities-system-monitor-symbolic'),
             lazy(SoundTab, 'Sound', 'audio-volume-high-symbolic'),
-            lazy(AgentsTab, 'Agents', 'system-run-symbolic'),
         ];
+        this._tabNames = [...TAB_NAMES];
+        if (this._agentsAvailable) {
+            this._tabs.push(lazy(AgentsTab, 'Agents', 'system-run-symbolic'));
+            this._tabNames.push('Agents');
+        }
         this._buildTabs();
         this._warmLater();
 
@@ -259,6 +266,7 @@ export class Island {
             }
         }
         this._tabs = null;
+        this._tabNames = null;
         this._media = null;
         if (this._panelVisId) {
             Main.layoutManager.panelBox.disconnect(this._panelVisId);
@@ -335,7 +343,7 @@ export class Island {
     }
 
     setAgentCount(n) {
-        if (!this._island || n === this._agentCount)
+        if (!this._island || !this._agentsAvailable || n === this._agentCount)
             return;
         this._agentCount = n;
         this._agents.visible = n > 0;
@@ -401,7 +409,10 @@ export class Island {
         this._agentPulse = new Pulse(this._agentDot, {min: 90, settleMs: 6600});
         this._agents.add_child(this._agentDot);
         this._agents.add_child(this._agentLabel);
-        for (const a of [this._artSmall, this._time, this._viz, this._agents])
+        const compactChildren = [this._artSmall, this._time, this._viz];
+        if (this._agentsAvailable)
+            compactChildren.push(this._agents);
+        for (const a of compactChildren)
             this._compact.add_child(a);
         this._island.add_child(this._compact);
 
@@ -469,7 +480,7 @@ export class Island {
 
     _markTab() {
         this._tabButtons.forEach((b, i) => b[i === this._cur ? 'add_style_pseudo_class' : 'remove_style_pseudo_class']('checked'));
-        setText(this._tabTitle, TAB_NAMES[this._cur]);
+        setText(this._tabTitle, this._tabNames[this._cur]);
         this._tabHighlight.ease({
             translation_x: this._cur * (TAB_W + TAB_GAP),
             duration: adjustAnimationTime(260), mode: Clutter.AnimationMode.EASE_OUT_BACK,

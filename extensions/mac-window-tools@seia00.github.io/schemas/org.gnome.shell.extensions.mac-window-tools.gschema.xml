@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.layouts" path="/org/gnome/shell/extensions/layouts/">
+  <schema id="org.gnome.shell.extensions.mac-window-tools" path="/org/gnome/shell/extensions/mac-window-tools/">
     <key name="show-layouts" type="as">
       <default><![CDATA[['<Control><Super>l']]]></default>
       <summary>Open the layout menu for the active window</summary>

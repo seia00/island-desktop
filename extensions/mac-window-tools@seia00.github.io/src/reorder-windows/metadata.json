@@ -1,6 +1,0 @@
-{
-  "uuid": "reorder-windows@seia.local",
-  "name": "Reorder Windows",
-  "description": "In the window overview (Ctrl+Up), drag a window onto another window on the same workspace to swap them. The order sticks until the windows close.",
-  "shell-version": ["50", "51"]
-}

@@ -17,7 +17,7 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import Gettext from 'gettext';
-import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 
@@ -31,7 +31,11 @@ const HIDE_GNOME_BANNER = true; // false: keep GNOME's top banner as well
 // GNOME's own (translated) notification title, to recognise it.
 const gs = s => Gettext.dgettext('gnome-shell', s);
 
-export default class ScreenshotPreviewExtension extends Extension {
+export default class ScreenshotPreviewExtension {
+    constructor(ext) {
+        this._ext = ext;
+    }
+
     enable() {
         this._inj = new InjectionManager();
         this._soundSettings = new Gio.Settings({schema_id: 'org.gnome.desktop.sound'});
