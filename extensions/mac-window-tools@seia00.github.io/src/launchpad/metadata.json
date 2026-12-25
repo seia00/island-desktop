@@ -1,0 +1,6 @@
+{
+  "uuid": "launchpad@seia.local",
+  "name": "Launchpad Grid",
+  "description": "macOS Launchpad-style app grid: shows every app, hides workspace thumbnails, blurs and dims the background, cleaner icons and folders.",
+  "shell-version": ["50", "51"]
+}

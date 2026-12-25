@@ -1,0 +1,11 @@
+/* Screenshot Preview */
+.screenshot-preview {
+  padding: 4px;
+  border-radius: 10px;
+  background-color: rgba(28, 28, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.screenshot-preview:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.layouts" path="/org/gnome/shell/extensions/layouts/">
+    <key name="show-layouts" type="as">
+      <default><![CDATA[['<Control><Super>l']]]></default>
+      <summary>Open the layout menu for the active window</summary>
+    </key>
+    <key name="hover-delay" type="i">
+      <default>400</default>
+      <summary>Milliseconds to hover the green button before the menu opens</summary>
+    </key>
+    <key name="gap" type="i">
+      <default>8</default>
+      <summary>Gap between tiled windows and screen edges, in pixels</summary>
+    </key>
+  </schema>
+</schemalist>

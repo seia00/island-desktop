@@ -1,0 +1,509 @@
+/* Island Notch v2. The black notch stays a plain fill (fast to redraw while it
+   morphs); the glass lives on the fixed-size content inside it. */
+
+.island {
+  background-color: #000;
+  color: #fff;
+}
+
+/* ---------- collapsed pill ---------- */
+.island-compact {
+  spacing: 9px;
+  padding: 0 13px;
+}
+.island-time {
+  font-weight: 700;
+  font-size: 10.5pt;
+  color: #fff;
+}
+.island-art-small {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background-size: cover;
+  background-color: #1c1c1e;
+}
+.island-art-small-video {
+  width: 28px;
+}
+.island-viz {
+  spacing: 2px;
+}
+.island-viz-bar {
+  width: 3px;
+  border-radius: 2px;
+  background-color: #fff;
+}
+.island-agents {
+  spacing: 4px;
+}
+.island-agent-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background-color: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+}
+.island-agent-count {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+/* ---------- open notch ---------- */
+.island-expanded {
+  spacing: 12px;
+  padding: 12px 16px 16px 16px;
+  border-radius: 30px;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.075);
+  background-gradient-end: rgba(255, 255, 255, 0.0);
+}
+.island-header {
+  spacing: 12px;
+}
+.island-tabbar {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  padding: 2px;
+}
+.island-tab-highlight {
+  border-radius: 99px;
+  background-color: rgba(120, 160, 255, 0.22);
+}
+.island-tab {
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.5);
+  transition-duration: 150ms;
+}
+.island-tab:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+.island-tab:checked {
+  color: #fff;
+}
+.island-tab-icon {
+  icon-size: 15px;
+}
+.island-tab-title {
+  font-weight: 700;
+  font-size: 11pt;
+  color: #fff;
+}
+.island-clockbox {
+  border-radius: 10px;
+  padding: 2px 6px;
+}
+.island-clockbox:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.island-bigtime {
+  font-weight: 700;
+  font-size: 13.5pt;
+  color: #fff;
+  font-feature-settings: "tnum";
+}
+.island-date {
+  color: #a1a1a6;
+  font-size: 8.5pt;
+}
+
+/* shared */
+.island-btn {
+  border-radius: 99px;
+  padding: 8px;
+  color: #fff;
+  transition-duration: 120ms;
+}
+.island-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.island-btn:active {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+.island-btn StIcon {
+  icon-size: 20px;
+}
+.island-btn-play {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #000;
+  padding: 11px;
+}
+.island-btn-play:hover {
+  background-color: #fff;
+}
+.island-btn-play StIcon {
+  icon-size: 22px;
+}
+.island-btn-small {
+  color: rgba(255, 255, 255, 0.45);
+}
+.island-btn-small StIcon {
+  icon-size: 15px;
+}
+.island-btn-small:checked {
+  color: #fff;
+}
+.island-empty {
+  spacing: 4px;
+  padding: 18px 0 14px 0;
+}
+.island-empty-icon {
+  icon-size: 30px;
+  color: rgba(255, 255, 255, 0.28);
+  padding-bottom: 6px;
+}
+.island-empty-title {
+  font-weight: 700;
+  font-size: 11pt;
+  color: rgba(255, 255, 255, 0.85);
+}
+.island-empty-sub {
+  font-size: 9pt;
+  color: #8e8e93;
+}
+
+/* sliders (shell Slider) */
+.np-seek, .snd-slider {
+  height: 18px;
+  -barlevel-height: 4px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.14);
+  -barlevel-active-background-color: rgb(120, 160, 255);
+  -barlevel-overdrive-color: #ff7a7a;
+  -slider-handle-radius: 6px;
+  color: #fff;
+}
+.snd-slider {
+  -barlevel-height: 6px;
+  -slider-handle-radius: 8px;
+  height: 22px;
+}
+
+/* ---------- Now Playing ---------- */
+.np-card {
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.np-backdrop {
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+}
+.np-shade {
+  border-radius: 20px;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.15);
+  background-gradient-end: rgba(0, 0, 0, 0.55);
+}
+.np-body {
+  padding: 14px 14px 10px 14px;
+}
+.np-main {
+  spacing: 10px;
+}
+.np-head {
+  spacing: 14px;
+}
+.np-art {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.np-art-video {
+  width: 136px;
+}
+.np-meta {
+  spacing: 3px;
+}
+.np-title {
+  font-weight: 800;
+  font-size: 12pt;
+  color: #fff;
+}
+.np-artist {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10pt;
+}
+.np-chips {
+  spacing: 6px;
+  padding-top: 4px;
+}
+.np-chip {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  padding: 2px 8px;
+}
+.np-chip-kind {
+  /* no letter-spacing: St measures without it, so the text got cut ("MUS...") */
+  color: rgba(255, 255, 255, 0.6);
+}
+.np-progress {
+  spacing: 10px;
+}
+.np-time {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 8.5pt;
+  font-feature-settings: "tnum";
+  min-width: 34px;
+}
+.np-controls {
+  spacing: 14px;
+}
+
+/* ---------- System ---------- */
+.sys-tab {
+  spacing: 8px;
+}
+.sys-row {
+  spacing: 8px;
+}
+.sys-card {
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 10px 12px;
+  spacing: 6px;
+}
+.sys-card-slim {
+  padding: 9px 12px;
+}
+.sys-card-top {
+  spacing: 6px;
+}
+.sys-card-title {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8e8e93;
+}
+.sys-big {
+  font-size: 17pt;
+  font-weight: 800;
+  color: #fff;
+  font-feature-settings: "tnum";
+}
+.sys-val {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #fff;
+  font-feature-settings: "tnum";
+}
+.sys-sub {
+  font-size: 8pt;
+  color: #8e8e93;
+  font-feature-settings: "tnum";
+}
+.sys-ring-label {
+  font-size: 8pt;
+  font-weight: 700;
+  color: #fff;
+}
+.sys-bar {
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.sys-bar-fill {
+  height: 6px;
+  border-radius: 3px;
+  background-color: #78a0ff;
+}
+.sys-net {
+  spacing: 12px;
+}
+
+/* ---------- Sound ---------- */
+.snd-tab {
+  spacing: 8px;
+}
+.snd-card {
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 10px 12px 12px 12px;
+  spacing: 8px;
+}
+.snd-head {
+  spacing: 10px;
+}
+.snd-mute {
+  border-radius: 99px;
+  padding: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.snd-mute StIcon {
+  icon-size: 16px;
+}
+.snd-mute:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+.snd-mute:checked {
+  background-color: rgba(255, 92, 92, 0.25);
+  color: #ff8a8a;
+}
+.snd-device {
+  border-radius: 10px;
+  padding: 2px 6px;
+}
+.snd-device:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.snd-kind {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8e8e93;
+}
+.snd-name {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #fff;
+}
+.snd-chevron {
+  icon-size: 12px;
+  color: #8e8e93;
+}
+.snd-pct {
+  font-size: 9pt;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  font-feature-settings: "tnum";
+  min-width: 42px;
+  text-align: right;
+}
+.snd-list {
+  spacing: 2px;
+  padding-top: 2px;
+}
+.snd-row {
+  border-radius: 10px;
+  padding: 6px 8px;
+  color: #fff;
+}
+.snd-row:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.snd-row:checked {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.snd-row-icon {
+  icon-size: 16px;
+  padding-right: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.snd-row-name {
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+.snd-row-sub {
+  font-size: 8pt;
+  color: #8e8e93;
+}
+.snd-check {
+  icon-size: 14px;
+  color: #34d399;
+}
+.snd-none {
+  font-size: 9pt;
+  color: #8e8e93;
+  padding: 4px 8px;
+}
+
+/* ---------- Agents ---------- */
+.ag-tab {
+  spacing: 8px;
+}
+.ag-totals {
+  spacing: 8px;
+}
+.ag-total {
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 9px 12px;
+  spacing: 1px;
+}
+.ag-total-name {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8e8e93;
+}
+.ag-total-cost {
+  font-size: 15pt;
+  font-weight: 800;
+  color: #fff;
+  font-feature-settings: "tnum";
+}
+.ag-total-sub {
+  font-size: 7.5pt;
+  color: #8e8e93;
+}
+.ag-note {
+  font-size: 7.5pt;
+  color: #636366;
+  padding-left: 4px;
+}
+.ag-section {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8e8e93;
+  padding: 4px 0 0 4px;
+}
+.ag-list {
+  spacing: 4px;
+}
+.ag-row {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+  padding: 8px 12px;
+  spacing: 10px;
+}
+.ag-row-live {
+  background-color: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+}
+.ag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+}
+.ag-src {
+  icon-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+}
+.ag-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #fff;
+}
+.ag-sub-row {
+  spacing: 4px;
+}
+.ag-model {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+.ag-sub {
+  font-size: 8pt;
+  color: #8e8e93;
+  font-feature-settings: "tnum";
+}
+.ag-cost {
+  font-size: 10pt;
+  font-weight: 800;
+  color: #fff;
+  font-feature-settings: "tnum";
+}

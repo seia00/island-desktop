@@ -1,0 +1,6 @@
+{
+  "uuid": "spaces@seia.local",
+  "name": "Fullscreen Spaces",
+  "description": "macOS-style spaces: fullscreen or maximized windows get their own desktop right next to the current one, with one smooth slide. Exiting slides back.",
+  "shell-version": ["50", "51"]
+}

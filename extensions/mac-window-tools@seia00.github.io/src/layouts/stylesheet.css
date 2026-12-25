@@ -1,0 +1,141 @@
+/* Window Layouts: frosted macOS-style popover */
+.layouts-menu {
+  background-color: rgba(36, 37, 43, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  padding: 10px 12px 8px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+.layouts-title {
+  font-size: 9pt;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 4px 4px 3px;
+}
+
+.layouts-row {
+  spacing: 2px;
+  padding-bottom: 4px;
+}
+
+.layouts-sep {
+  width: 1px;
+  margin: 6px 5px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.layouts-tile {
+  padding: 4px;
+  border-radius: 8px;
+  background-color: transparent;
+  transition-duration: 80ms;
+}
+.layouts-tile:hover,
+.layouts-tile:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.layouts-tile:active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.layouts-screen {
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.layouts-tile:hover .layouts-screen,
+.layouts-tile:focus .layouts-screen {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.layouts-region {
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+.layouts-region-dim {
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+.layouts-tile:hover .layouts-region,
+.layouts-tile:focus .layouts-region {
+  background-color: #0a84ff;
+}
+
+.layouts-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 4px;
+  padding-top: 5px;
+  spacing: 1px;
+}
+
+.layouts-text {
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 10.5pt;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: left;
+}
+.layouts-text > StLabel {
+  text-align: left;
+}
+.layouts-text:hover,
+.layouts-text:focus {
+  background-color: #0a84ff;
+  color: #ffffff;
+}
+
+.layouts-hint {
+  font-size: 9pt;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 4px 4px 0;
+  text-align: center;
+}
+
+/* macOS traffic lights for apps that draw their own title-bar buttons */
+.layouts-patch {
+  border-radius: 10px;
+}
+
+.layouts-lights {
+  spacing: 9px;
+}
+
+.layouts-light {
+  border-radius: 7px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.layouts-light-close { background-color: #ff5f57; }
+.layouts-light-min { background-color: #febc2e; }
+.layouts-light-max { background-color: #28c840; }
+
+.layouts-lights:backdrop .layouts-light {
+  background-color: rgba(128, 128, 134, 0.45);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.layouts-light-glyph {
+  font-size: 9px;
+  font-weight: 800;
+  color: transparent;
+}
+
+.layouts-lights:hover .layouts-light-glyph {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Fullscreen reveal strip (pointer at the top edge of a fullscreen window). */
+.layouts-reveal {
+  background-color: rgba(30, 30, 32, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 15px;
+}
+
+.layouts-reveal-title {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 10.5pt;
+  font-weight: 600;
+}

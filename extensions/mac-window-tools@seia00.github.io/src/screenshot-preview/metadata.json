@@ -1,0 +1,6 @@
+{
+  "uuid": "screenshot-preview@seia.local",
+  "name": "Screenshot Preview",
+  "description": "macOS-style screenshots: a shutter sound and a thumbnail that slides in at the bottom right. Click it to open the picture, right-click to show it in Files.",
+  "shell-version": ["50", "51"]
+}
