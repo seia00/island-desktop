@@ -223,3 +223,35 @@
   border-color: rgba(255, 255, 255, 0.45);
 }
 
+/* ===== mission-control ===== */
+.mc-add {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #fff;
+}
+.mc-add:hover, .mc-add.drop {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+.mc-close {
+    width: 18px;
+    height: 18px;
+    margin: 2px;
+    border-radius: 9px;
+    background-color: rgba(40, 40, 40, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+.mc-close StIcon {
+    icon-size: 10px;
+}
+.mc-number {
+    margin: 2px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+}

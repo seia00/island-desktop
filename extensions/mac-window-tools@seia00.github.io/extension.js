@@ -1,4 +1,4 @@
-// Mac Window Tools: five macOS-style window tools in one extension.
+// Mac Window Tools: six macOS-style window tools in one extension.
 //
 // Each feature lives in src/<feature>.js and is started/stopped here.
 // A feature that fails to start (or stop) is logged and skipped so the
@@ -10,6 +10,7 @@ import Spaces from './src/spaces.js';
 import ReorderWindows from './src/reorder-windows.js';
 import Launchpad from './src/launchpad.js';
 import ScreenshotPreview from './src/screenshot-preview.js';
+import MissionControl from './src/mission-control.js';
 
 const FEATURES = [
     ['layouts', Layouts],
@@ -17,6 +18,7 @@ const FEATURES = [
     ['reorder-windows', ReorderWindows],
     ['launchpad', Launchpad],
     ['screenshot-preview', ScreenshotPreview],
+    ['mission-control', MissionControl],
 ];
 
 export default class MacWindowTools extends Extension {

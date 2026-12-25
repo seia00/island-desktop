@@ -2,9 +2,11 @@
 //
 // * A camera-shutter sound on every screenshot, played through PipeWire
 //   (pw-play) in place of GNOME's own 'screen-capture' theme sound.
-// * A thumbnail that slides in at the bottom right of the screen for a few
-//   seconds instead of GNOME's "Screenshot captured" banner. Click it to
-//   open the picture, right-click to show it in Files. Hovering keeps it up.
+// * A thumbnail at the bottom right of the screen for a few seconds instead
+//   of GNOME's "Screenshot captured" banner. Drag it into a chat or any drop
+//   zone, click it to open the picture, right-click to show it in Files.
+//   Hovering keeps it up. It is a small window of its own (thumbnail.js);
+//   a clipboard-only screenshot has no file and gets a plain Shell thumbnail.
 //
 // Every screenshot path in screenshot.js (Print UI, Shift+Print, Alt+Print)
 // ends in captureScreenshot() -> _storeScreenshot(), which plays the sound,
@@ -43,7 +45,11 @@ export default class ScreenshotPreviewExtension {
         this._timeoutId = 0;
         this._lastUri = null;
         this._lastUriTime = 0;
+        this._helper = null; // {client, process}
         const ext = this;
+
+        global.window_manager.connectObject(
+            'map', (_wm, actor) => this._placeThumbnail(actor), this);
 
         // 1. Sound.
         this._inj.overrideMethod(Meta.SoundPlayer.prototype, 'play_from_theme', orig => function (name, ...args) {
@@ -88,6 +94,7 @@ export default class ScreenshotPreviewExtension {
 
     disable() {
         this._dismiss(false);
+        global.window_manager.disconnectObject(this);
         this._inj.clear();
         this._inj = null;
         this._soundSettings = null;
@@ -129,6 +136,9 @@ export default class ScreenshotPreviewExtension {
         });
         image.set_content_scaling_filters(
             Clutter.ScalingFilter.TRILINEAR, Clutter.ScalingFilter.LINEAR);
+
+        if (uri && this._showDraggable(uri, iw * fit / scale, ih * fit / scale))
+            return;
 
         const preview = new St.Button({
             style_class: 'screenshot-preview',
@@ -176,6 +186,44 @@ export default class ScreenshotPreviewExtension {
         this._startTimeout();
     }
 
+    _showDraggable(uri, width, height) {
+        try {
+            const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.NONE});
+            const client = Meta.WaylandClient.new_subprocess(global.context, launcher, [
+                'gjs', '-m', `${this._ext.path}/src/thumbnail.js`, uri,
+                `${Math.round(width)}`, `${Math.round(height)}`, `${SHOW_SECONDS}`,
+            ]);
+            this._helper = {client, process: client.get_subprocess()};
+            return true;
+        } catch (e) {
+            logError(e, 'screenshot-preview: no drag helper, plain thumbnail');
+            return false;
+        }
+    }
+
+    _placeThumbnail(actor) {
+        const win = actor.meta_window;
+        if (!win || !this._helper?.client.owns_window(win))
+            return;
+        const previous = global.display.get_tab_list(Meta.TabList.NORMAL, null)
+            .find(w => w !== win);
+        win.hide_from_window_list();
+        win.make_above();
+        win.stick();
+
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const wa = Main.layoutManager.getWorkAreaForMonitor(global.display.get_current_monitor());
+        const {width, height} = win.get_frame_rect();
+        const margin = MARGIN * scale;
+        win.move_frame(false,
+            wa.x + wa.width - width - margin,
+            wa.y + wa.height - height - margin);
+
+        // a screenshot must not take the keyboard from the app in use
+        if (previous?.located_on_workspace(global.workspace_manager.get_active_workspace()))
+            previous.activate(global.get_current_time());
+    }
+
     _open(uri, showInFiles) {
         try {
             const ctx = global.create_app_launch_context(0, -1);
@@ -209,6 +257,8 @@ export default class ScreenshotPreviewExtension {
 
     _dismiss(animate) {
         this._clearTimeout();
+        this._helper?.process.force_exit();
+        this._helper = null;
         const preview = this._preview;
         if (!preview)
             return;

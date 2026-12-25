@@ -28,7 +28,13 @@ A black notch in the middle of the top bar.
 - **Spaces:** fullscreen or maximized windows get their own desktop.
 - **Reorder windows:** in the overview, drag a window onto another to swap.
 - **Launchpad:** a full-screen grid of all apps.
-- **Screenshot preview:** shutter sound and a thumbnail in the corner.
+- **Screenshot preview:** shutter sound and a thumbnail in the corner that you
+  can drag into a chat or any drop zone.
+- **Mission Control:** in the overview, a + button adds a desktop, numbered
+  thumbnails can be dragged to reorder or removed, and a window held at the
+  screen edge moves to the next desktop. Empty desktops only stay if dynamic
+  workspaces are off:
+  `gsettings set org.gnome.mutter dynamic-workspaces false`
 
 ## Install
 

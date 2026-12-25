@@ -9,13 +9,15 @@
 //   position instead of popping into shape halfway through.
 // - The original desktop is remembered as an object, so shifting indexes never
 //   send a window to the wrong place.
+// - A space made here is removed once its window leaves it, even with fixed
+//   (non-dynamic) workspaces.
 
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const MAX_WAIT_MS = 250; // fallback if an app never reports its new size
+const REMOVE_DELAY_MS = 500; // let the slide back finish first
 
 export default class SpacesExtension {
     constructor(ext) {
@@ -25,6 +27,7 @@ export default class SpacesExtension {
     enable() {
         this._home = new Map();     // MetaWindow -> MetaWorkspace it came from
         this._pending = new Map();  // actor -> {target, timeoutId}
+        this._removals = new Set(); // timeout ids
         global.window_manager.connectObject(
             'size-change', (_wm, actor, change) => this._onSizeChange(actor, change),
             'size-changed', (_wm, actor) => this._finishMove(actor),
@@ -37,6 +40,9 @@ export default class SpacesExtension {
         global.window_manager.disconnectObject(this);
         for (const actor of [...(this._pending?.keys() ?? [])])
             this._finishMove(actor);
+        for (const id of this._removals)
+            GLib.Source.remove(id);
+        this._removals = null;
         this._pending = null;
         this._home = null;
     }
@@ -132,7 +138,21 @@ export default class SpacesExtension {
             return null;
         const mgr = global.workspace_manager;
         const target = this._alive(home) ? home : mgr.get_workspace_by_index(Math.max(0, here.index() - 1));
-        return target && target !== here ? target : null;
+        if (!target || target === here)
+            return null;
+        this._removeLater(here);
+        return target;
+    }
+
+    _removeLater(space) {
+        const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, REMOVE_DELAY_MS, () => {
+            this._removals.delete(id);
+            if (this._alive(space) && !space.active &&
+                space.list_windows().every(w => w.is_on_all_workspaces()))
+                global.workspace_manager.remove_workspace(space, global.get_current_time());
+            return GLib.SOURCE_REMOVE;
+        });
+        this._removals.add(id);
     }
 
     // ---- act ----
@@ -170,7 +190,10 @@ export default class SpacesExtension {
         if (!home)
             return;
         this._home.delete(win);
-        if (this._alive(home) && global.workspace_manager.get_active_workspace() === win.get_workspace())
+        const space = win.get_workspace();
+        if (this._alive(home) && global.workspace_manager.get_active_workspace() === space)
             home.activate(global.get_current_time());
+        if (space && space !== home)
+            this._removeLater(space);
     }
 }
